@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For You, My Love 🌸</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <audio id="bgMusic" src="Music.mp3" loop preload="auto"></audio>
+
+  <!-- FLOATING DECORATIONS -->
+  <div class="floating-decor" id="floatingDecor"></div>
+
+  <!-- NAV -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">🌸 For You</div>
+    <ul class="nav-links">
+      <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+      <li><a href="#" class="nav-link" data-page="letter">Love Letter</a></li>
+      <li><a href="#" class="nav-link" data-page="gallery">Gallery</a></li>
+      <li><a href="#" class="nav-link" data-page="game">Our Game</a></li>
+    </ul>
+    <div class="nav-hamburger" id="hamburger">☰</div>
+  </nav>
+
+  <!-- ========== HOME PAGE ========== -->
+  <section class="page active" id="page-home">
+    <div class="home-hero">
+      <div class="sun-glow"></div>
+      <div class="ocean-waves">
+        <div class="wave wave1"></div>
+        <div class="wave wave2"></div>
+        <div class="wave wave3"></div>
+      </div>
+      <div class="hero-content">
+        <div class="cat-mascot" id="catMascot">🐱</div>
+        <h1 class="hero-title">Hello, My Love</h1>
+        <p class="hero-subtitle">A little corner of the internet<br/>made just for you 🌸</p>
+        <div class="home-cards">
+          <div class="home-card" data-page="letter">
+            <div class="card-icon">💌</div>
+            <h3>Love Letter</h3>
+            <p>Open something special waiting for you</p>
+            <button class="card-btn" data-page="letter">Open →</button>
+          </div>
+          <div class="home-card" data-page="gallery">
+            <div class="card-icon">🖼️</div>
+            <h3>Our Gallery</h3>
+            <p>A place for your beautiful pictures</p>
+            <button class="card-btn" data-page="gallery">View →</button>
+          </div>
+          <div class="home-card" data-page="game">
+            <div class="card-icon">🎮</div>
+            <h3>Our Game</h3>
+            <p>A little game for the two of us</p>
+            <button class="card-btn" data-page="game">Play →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== LETTER PAGE ========== -->
+  <section class="page" id="page-letter">
+    <div class="letter-scene">
+      <div class="letter-bg-decor"></div>
+      <h2 class="page-heading">A Letter For You 💌</h2>
+      <p class="page-sub">Click the envelope to open it</p>
+
+      <div class="envelope-wrapper" id="envelopeWrapper">
+        <div class="envelope" id="envelope">
+          <div class="envelope-flap" id="envelopeFlap"></div>
+          <div class="envelope-body">
+            <div class="envelope-heart">❤️</div>
+          </div>
+          <div class="envelope-front">
+            <div class="stamp">🌸</div>
+            <div class="address-lines">
+              <span>To: Chealsey Louise L. Juele</span>
+              <span>From: Jose Miguel D. Juele 💛</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="letter-paper" id="letterPaper">
+        <div class="letter-content">
+          <div class="letter-date">🌻 Today & Always</div>
+          <p class="letter-greeting">My Dearest,</p>
+          <div class="letter-body" id="letterBody">
+            <!-- filled by JS -->
+          </div>
+          <p class="letter-sign">Forever yours,<br/><span class="letter-name"> Your loving husband 🐱💛</span></p>
+          <div class="letter-deco">🌸 🌺 🌼 🐱 ☀️</div>
+        </div>
+      </div>
+
+      <button class="reset-btn" id="resetLetter" style="display:none;">← Close Letter</button>
+    </div>
+  </section>
+
+  <!-- ========== GALLERY PAGE ========== -->
+  <section class="page" id="page-gallery">
+    <div class="gallery-scene">
+      <div class="gallery-bg-decor"></div>
+      <h2 class="page-heading">Our Gallery 🌺</h2>
+      <p class="page-sub">Add your favourite photos here</p>
+      <div class="gallery-controls">
+        <label class="upload-btn" for="photoUpload">
+          📷 Add a Photo
+          <input type="file" id="photoUpload" accept="image/*" multiple hidden/>
+        </label>
+        <button class="clear-btn" id="clearGallery">🗑️ Clear All</button>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-placeholder">
+          <div class="placeholder-icon">🐾</div>
+          <p>Upload your first photo<br/>to fill this with memories 🌸</p>
+        </div>
+      </div>
+      <!-- Lightbox -->
+      <div class="lightbox" id="lightbox">
+        <div class="lightbox-overlay" id="lightboxOverlay"></div>
+        <div class="lightbox-box">
+          <button class="lb-close" id="lbClose">✕</button>
+          <button class="lb-nav lb-prev" id="lbPrev">‹</button>
+          <img class="lb-img" id="lbImg" src="" alt=""/>
+          <button class="lb-nav lb-next" id="lbNext">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== GAME PAGE ========== -->
+  <section class="page" id="page-game">
+    <div class="game-scene">
+      <div class="game-bg-decor"></div>
+      <h2 class="page-heading">Catch the Hearts 🎮</h2>
+      <p class="page-sub">Tap/click the falling hearts before they disappear!</p>
+
+      <div class="game-hud">
+        <div class="hud-box">
+          <span class="hud-label">Score</span>
+          <span class="hud-val" id="gameScore">0</span>
+        </div>
+        <div class="hud-box">
+          <span class="hud-label">Level</span>
+          <span class="hud-val" id="gameLevel">1</span>
+        </div>
+        <div class="hud-box">
+          <span class="hud-label">Lives</span>
+          <span class="hud-val" id="gameLives">❤️❤️❤️</span>
+        </div>
+        <div class="hud-box">
+          <span class="hud-label">Time</span>
+          <span class="hud-val" id="gameTimer">60</span>
+        </div>
+      </div>
+
+      <div class="game-board" id="gameBoard">
+        <div class="game-start-screen" id="gameStartScreen">
+          <div class="start-cat">🐱</div>
+          <h3>Ready to Play?</h3>
+          <p>Catch hearts, avoid bombs!<br/>💛 = 1pt &nbsp; 💖 = 3pts &nbsp; 💣 = lose a life</p>
+          <button class="start-btn" id="startBtn">Start Game 🌸</button>
+        </div>
+        <div class="game-over-screen" id="gameOverScreen" style="display:none;">
+          <div class="over-cat">🐾</div>
+          <h3 id="gameOverTitle">Game Over!</h3>
+          <p id="gameOverMsg"></p>
+          <button class="start-btn" id="restartBtn">Play Again 🌺</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
